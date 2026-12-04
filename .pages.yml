@@ -1,0 +1,33 @@
+# Config for the Pages CMS editor (https://app.pagescms.org)
+media:
+  input: public/images/blog
+  output: /images/blog
+
+content:
+  - name: blog
+    label: Blog posts
+    type: collection
+    path: src/content/blog
+    filename: '{primary}.md'
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+      search: [title, tags]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: description, label: Short description, type: text }
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: cover, label: Cover image, type: image }
+      - { name: draft, label: Draft (hidden from the site), type: boolean, default: true }
+      - name: body
+        label: Post
+        type: rich-text
+        options:
+          format: markdown
+          html:
+            keep: [div.center, div.small, div.large, div.hidden-ink, div.gallery]

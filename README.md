@@ -1,103 +1,52 @@
-# Faiz Ghifari Haznitrama — Personal Portfolio
+# faizghifari.github.io
 
-Built with [Astro](https://astro.build) + [Tailwind CSS](https://tailwindcss.com).
-
-## Quick Start
-
-```bash
-npm install
-npm run dev     # Local dev server at http://localhost:4321
-npm run build   # Build static site to dist/
-```
-
-## Site Structure
-
-```
-src/
-├── components/
-│   ├── Nav.astro           # Top navigation bar
-│   ├── Footer.astro        # Site footer
-│   ├── SocialLinks.astro   # Social/academic profile icons
-│   └── DarkModeToggle.astro # Light/dark mode toggle
-├── layouts/
-│   └── BaseLayout.astro    # HTML shell used by all pages
-├── pages/
-│   ├── index.astro         # Homepage (papers + research focus)
-│   ├── about/index.astro   # About page (bio, education, skills)
-│   ├── research/index.astro # Research (publications, preprints, ongoing)
-│   ├── experience/index.astro # Experience + projects timeline
-│   ├── blog/index.astro    # Blog listing
-│   └── 404.astro           # 404 page
-├── styles/
-│   └── global.css          # Global styles, Tailwind config
-└── content/                # (future) MDX blog posts, paper data
-
-public/
-├── profile-square.jpg      # Profile photo (400x400)
-├── profile-full.jpg        # Profile photo (full size)
-├── favicon.svg             # Site favicon
-└── robots.txt              # Search engine directives
-```
-
-## How to Edit Content
-
-### Homepage (Recent Papers + Research)
-Edit `src/pages/index.astro` — the frontmatter (between `---` blocks) has three arrays:
-- `recentPapers` — published papers shown on homepage
-- `recentPreprints` — arXiv/working papers
-- `ongoingResearch` — current research projects
-
-Each paper object:
-```js
-{
-  title: 'Paper Title',
-  authors: 'Author list',
-  venue: 'ACL 2025',
-  year: 2025,
-  links: { pdf: 'url', arxiv: 'url', acl: 'url', github: 'url' },
-}
-```
-
-### About Page
-Edit `src/pages/about/index.astro` — update bio text, education timeline, research interests, skills, and contact info.
-
-### Research Page
-Edit `src/pages/research/index.astro` — three data arrays: `publications`, `preprints`, `ongoing`. Same paper format as homepage.
-
-### Experience Page
-Edit `src/pages/experience/index.astro` — `experiences` array with roles and nested `projects` arrays.
-
-### Adding Blog Posts
-Coming soon — MDX content collection will be set up for easy blog writing.
-
-### Changing Colors/Theme
-- Accent color: `src/styles/global.css` (indigo-600/400)
-- Dark mode colors: `dark:` variants throughout
-- Tailwind config: `tailwind.config.mjs`
-
-### Changing Profile Photo
-Replace `public/profile-square.jpg` (400x400) and `public/profile-full.jpg`.
-
-### Social Links
-Edit `src/components/SocialLinks.astro` — the `socials` array.
-
-### Navigation Links
-Edit `src/components/Nav.astro` — the `navLinks` array.
-
-## Deployment
-
-Push to `master` branch → GitHub Actions auto-builds and deploys to https://faizghifari.github.io
+Personal website built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com).
+**Every push to `master` deploys the live site.**
 
 ```bash
-git add -A
-git commit -m "your changes"
-git push origin master
+npm install --legacy-peer-deps
+npm run dev       # http://localhost:4321
+npm run build     # static site in dist/
 ```
 
-## Tech Stack
+## Updating information
 
-- **Astro 5** — Static site generator, zero JS by default
-- **Tailwind CSS** — Utility-first styling
-- **Inter + JetBrains Mono** — Fonts
-- **GitHub Pages** — Hosting
-- **GitHub Actions** — CI/CD
+Facts live in one place and are read by both the pages and the CVs:
+
+| File | Contents |
+| --- | --- |
+| `src/data/profile.json` | name, role, links, summary, education, skills, languages |
+| `src/data/publications.json` | papers, preprints, theses (newest first within each type) |
+| `src/data/research.json` | ongoing research (`home: true` also shows it on the home page) |
+| `src/data/experience.json` | jobs and projects (`bullets` are used by the CV) |
+
+In `publications.json`, `type` is `conference`, `journal`, `workshop`, `preprint` or `thesis`,
+and `selected: true` puts a paper on the one-page CV.
+
+The About page's introduction and research-interest cards are written directly in
+`src/pages/about/index.astro`.
+
+After changing data, rebuild the CVs and commit the PDFs:
+
+```bash
+pip install reportlab
+python scripts/generate_cv.py
+```
+
+## Writing a blog post
+
+**In the browser:** sign in at <https://app.pagescms.org> with GitHub and open this repository.
+It reads `.pages.yml`. Saving commits to the repository, so a save on `master` goes live.
+Untick *Draft* to publish.
+
+**Locally:** `npm run new-post -- "My title"`, then edit the new file in `src/content/blog/`.
+Put images in `public/images/blog/<post-name>/` and link them as `/images/blog/<post-name>/photo.jpg`.
+
+Posts are Markdown. For the formatting Markdown lacks, use HTML:
+
+```html
+<div class="center">Centred line</div>
+<div class="small">Small text</div>
+<div class="large">Large text</div>
+<div class="hidden-ink">Hidden until the reader selects it</div>
+```

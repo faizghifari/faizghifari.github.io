@@ -6,13 +6,25 @@ import Footer from '../components/Footer.astro';
 export interface Props {
   title: string;
   description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  lang?: string;
 }
 
-const { title, description = 'Personal portfolio of Faiz Ghifari Haznitrama, Ph.D. student at UILab, KAIST.' } = Astro.props;
+const {
+  title,
+  description = 'Personal website of Faiz Ghifari Haznitrama, Ph.D. student at UILab, KAIST.',
+  image = '/profile-square.jpg',
+  type = 'website',
+  lang = 'en',
+} = Astro.props;
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site);
+const imageUrl = new URL(image, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang={lang} class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -22,21 +34,34 @@ const { title, description = 'Personal portfolio of Faiz Ghifari Haznitrama, Ph.
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={Astro.site?.toString()} />
-    <meta property="og:image" content={`${Astro.site}/profile-square.jpg`} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={pageUrl.href} />
+    <meta property="og:image" content={imageUrl.href} />
+    <link rel="canonical" href={pageUrl.href} />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:site" content="@__gehu__" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl.href} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="192x192" href="/apple-touch-icon.png" />
 
     <title>{title}</title>
+    <slot name="head" />
+
+    <!-- Apply the theme before first paint so dark mode does not flash light -->
+    <script is:inline>
+      (() => {
+        let stored = null;
+        try { stored = localStorage.getItem('theme'); } catch {}
+        const dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
 
     <style is:global>
       html {

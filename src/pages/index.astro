@@ -2,48 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AcademicLinks from '../components/AcademicLinks.astro';
 import PaperLinkIcons from '../components/PaperLinkIcons.astro';
-import { formatAuthorList, formatAuthorListWithTruncation } from '../utils/formatAuthors';
+import { formatAuthors } from '../utils/formatAuthors';
+import profile from '../data/profile.json';
+import publications from '../data/publications.json';
+import research from '../data/research.json';
 
-const recentPapers = [
-  {
-    title: 'OLA: Output Language Alignment in Code-Switched LLM Interactions',
-    authors: 'Juhyun Oh, Haneul Yoo, Faiz Ghifari Haznitrama, Alice Oh',
-    venue: 'ACL 2026 Main Conference',
-    year: 2026,
-    links: { pdf: 'https://arxiv.org/pdf/2601.03589', arxiv: 'https://arxiv.org/abs/2601.03589' },
-  },
-  {
-    title: 'BabyBabelLM: A Multilingual Benchmark of Developmentally Plausible Training Data',
-    authors: 'Jaap Jumelet, Abdellah Fourtassi, Akari Haga, Bastian Bunzeck, Bhargav Shandilya, Diana Galvan-Sosa, Faiz Ghifari Haznitrama, Francesca Padovani, Francois Meyer, Hai Hu, Julen Etxaniz, Laurent Prevot, Linyang He, Maria Grandury, Mila Marcheva, Negar Foroutan, Nikitas Theodoropoulos, Pouya Sadeghi, Siyuan Song, Suchir Salhan, Susana Zhou, Yurii Paniv, Ziyin Zhang, Arianna Bisazza, Alex Warstadt, Leshem Choshen',
-    venue: 'EACL 2026 Main Conference',
-    year: 2026,
-    links: { pdf: 'https://aclanthology.org/2026.eacl-long.152.pdf', acl: 'https://aclanthology.org/2026.eacl-long.152/', arxiv: 'https://arxiv.org/abs/2510.10159' },
-  },
-  {
-    title: 'Can LLM Generate Culturally Relevant Commonsense QA Data? Case Study in Indonesian and Sundanese',
-    authors: 'Rifki Afina Putri, Faiz Ghifari Haznitrama, Dea Adhista, Alice Oh',
-    venue: 'EMNLP 2024 Main Conference',
-    year: 2024,
-    links: { pdf: 'https://aclanthology.org/2024.emnlp-main.1145.pdf', acl: 'https://aclanthology.org/2024.emnlp-main.1145/', github: 'https://github.com/faizghifari/id-csqa', arxiv: 'https://arxiv.org/abs/2402.17302' },
-  },
-];
-
-const recentPreprints: { title: string; authors: string; venue: string; year: number; links: Record<string, string> }[] = [];
-
-const ongoingResearch = [
-  {
-    title: 'Interpreter-as-Agent MT Evaluation',
-    description: 'Evaluating machine translation quality using interpreter-agent paradigms with LLMs.',
-    tags: ['Machine Translation', 'LLM Evaluation'],
-    repo: 'https://github.com/faizghifari/interpreter-agent-eval',
-  },
-  {
-    title: 'Multilingual NLP for Low-Resource Languages',
-    description: 'Improving NLP for under-resourced language pairs, particularly Indonesian and Southeast Asian languages.',
-    tags: ['Multilingual NLP', 'Low-Resource'],
-    repo: 'https://github.com/faizghifari/babybabellm-gptbert',
-  },
-];
+const recentPapers = publications.filter(p => p.type !== 'preprint' && p.type !== 'thesis').slice(0, 4);
+const recentPreprints = publications.filter(p => p.type === 'preprint');
+const ongoingResearch = research.filter(r => r.home);
 ---
 
 <BaseLayout
@@ -67,10 +33,10 @@ const ongoingResearch = [
             Faiz Ghifari Haznitrama
           </h1>
           <p class="text-base text-indigo-600 dark:text-indigo-400 font-medium mb-1">
-            Ph.D. Student at <a href="https://uila.kaist.ac.kr/" target="_blank" rel="noopener noreferrer" class="no-underline">UILab</a>, KAIST
+            Ph.D. Student at <a href={profile.lab.url} target="_blank" rel="noopener noreferrer" class="no-underline">UILab</a>, KAIST
           </p>
           <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">
-            Daejeon, South Korea &middot; Multilingual NLP &middot; Low-resource NLP &middot; Machine Translation
+            {[profile.location, ...profile.focus].join(' · ')}
           </p>
           <div class="flex justify-center md:justify-start mb-2">
             <AcademicLinks />
@@ -107,7 +73,7 @@ const ongoingResearch = [
         {recentPapers.map((paper) => (
           <div class="card">
             <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-1">{paper.title}</h3>
-            <p class="text-sm text-gray-600 dark:text-gray-400 mb-2" set:html={paper.title.includes('BabyBabelLM') ? formatAuthorListWithTruncation(paper.authors, true) : formatAuthorList(paper.authors)}></p>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mb-2" set:html={formatAuthors(paper.authors, paper.truncateAuthors)}></p>
             <div class="flex flex-wrap items-center gap-2 mb-2">
               <span class="tag">{paper.venue}</span>
               <span class="tag">{paper.year}</span>
@@ -133,7 +99,7 @@ const ongoingResearch = [
         {recentPreprints.map((paper) => (
           <div class="card">
             <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-1">{paper.title}</h3>
-            <p class="text-sm text-gray-600 dark:text-gray-400 mb-2" set:html={paper.title.includes('BabyBabelLM') ? formatAuthorListWithTruncation(paper.authors, true) : formatAuthorList(paper.authors)}></p>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mb-2" set:html={formatAuthors(paper.authors, paper.truncateAuthors)}></p>
             <div class="flex flex-wrap items-center gap-2 mb-2">
               <span class="tag">{paper.venue}</span>
               <span class="tag">{paper.year}</span>
@@ -160,11 +126,11 @@ const ongoingResearch = [
           <div class="card">
             <div class="flex items-start justify-between mb-2">
               <h3 class="text-base font-semibold text-gray-900 dark:text-white">{item.title}</h3>
-              <span class="tag">In Progress</span>
+              <span class="tag">{item.status}</span>
             </div>
-            <p class="text-sm text-gray-600 dark:text-gray-300 mb-3">{item.description}</p>
+            <p class="text-sm text-gray-600 dark:text-gray-300 mb-3">{item.summary}</p>
             <div class="flex flex-wrap gap-2 mb-2">
-              {item.tags.map((tag: string) => <span class="tag">{tag}</span>)}
+              {item.tags.map((tag) => <span class="tag">{tag}</span>)}
             </div>
             {item.repo && (
               <a href={item.repo} target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline no-underline">

@@ -1,0 +1,86 @@
+{
+  "name": "Faiz Ghifari Haznitrama",
+  "role": "Ph.D. Student at UILab, KAIST",
+  "location": "Daejeon, South Korea",
+  "website": "https://faizghifari.github.io",
+  "emails": [
+    "haznitrama@kaist.ac.kr",
+    "faiz.haznitrama@gmail.com"
+  ],
+  "links": {
+    "github": "https://github.com/faizghifari",
+    "scholar": "https://scholar.google.com/citations?user=ZH3qXdUAAAAJ"
+  },
+  "lab": {
+    "name": "Users & Information (UI) Lab",
+    "url": "https://uilab.kr/"
+  },
+  "focus": [
+    "Multilingual NLP",
+    "Low-resource NLP",
+    "Machine Translation"
+  ],
+  "summary": "Ph.D. student at KAIST's Users & Information Lab studying how language models understand, reason, and communicate across languages and cultures. Works on multilingual and low-resource NLP, machine translation, and cognitive-science perspectives on LLMs, with industry experience leading LLM research and development.",
+  "interests": [
+    "Multilingual & Low-Resource NLP",
+    "Machine Translation",
+    "AI & Cognitive Science",
+    "Mechanistic Interpretability"
+  ],
+  "education": [
+    {
+      "start": "2024",
+      "end": "Present",
+      "degree": "Ph.D. in Computer Science",
+      "institution": "Korea Advanced Institute of Science and Technology (KAIST)",
+      "detail": "UILab — Research in multilingual & low-resource NLP, machine translation, and a little cognitive science."
+    },
+    {
+      "start": "2021",
+      "end": "2023",
+      "degree": "M.Sc. in Computer Science",
+      "institution": "Korea Advanced Institute of Science and Technology (KAIST)",
+      "detail": "Master of Computer Science at KAIST, School of Computing. Focusing on natural language processing."
+    },
+    {
+      "start": "2015",
+      "end": "2019",
+      "degree": "B.Sc. in Informatics",
+      "institution": "Institut Teknologi Bandung (ITB)",
+      "detail": "Studied computer science with a focus on artificial intelligence and natural language processing."
+    }
+  ],
+  "skills": {
+    "Research": [
+      "NLP",
+      "Large Language Models",
+      "Machine Translation",
+      "Multilingual Models",
+      "Experimental Design",
+      "Data Analysis",
+      "Research Writing"
+    ],
+    "Tools": [
+      "Python",
+      "PyTorch",
+      "Hugging Face Transformers",
+      "Git",
+      "Linux",
+      "LaTeX"
+    ]
+  },
+  "languages": [
+    [
+      "Indonesian",
+      "Native"
+    ],
+    [
+      "English",
+      "Fluent"
+    ],
+    [
+      "Korean",
+      "Intermediate"
+    ]
+  ]
+}

@@ -22,19 +22,6 @@ const { label = 'Toggle dark mode' } = Astro.props;
   </svg>
 
   <script is:inline>
-    // Initialize theme on load
-    document.addEventListener('DOMContentLoaded', () => {
-      const stored = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const isDark = stored ? stored === 'dark' : prefersDark;
-
-      if (isDark) {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-    });
-
     // Toggle handler
     const toggle = document.getElementById('dark-mode-toggle');
     if (toggle) {

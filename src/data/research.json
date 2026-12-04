@@ -1,0 +1,38 @@
+[
+  {
+    "title": "MT-Mediated Communication Benchmark",
+    "status": "Early Stage",
+    "summary": "A benchmark that scores translation by whether people can get a task done through it.",
+    "description": "Early work on a benchmark where two players who speak different languages complete a grounded task, every message passes through the translation system under test, and the primary score is task success.",
+    "tags": [
+      "Machine Translation",
+      "Benchmark"
+    ],
+    "repo": "https://github.com/faizghifari/mtcomm",
+    "home": true
+  },
+  {
+    "title": "Multilingual NLP for Low-Resource Languages",
+    "status": "In Progress",
+    "summary": "Improving NLP for under-resourced language pairs, particularly Indonesian and Southeast Asian languages.",
+    "description": "Exploring approaches to improve NLP performance for under-resourced language pairs, particularly Indonesian and Southeast Asian languages.",
+    "tags": [
+      "Multilingual NLP",
+      "Low-Resource"
+    ],
+    "repo": "https://github.com/faizghifari/scale-resources",
+    "home": true
+  },
+  {
+    "title": "Synthetic Data Generation for Low-Resource Languages",
+    "status": "In Progress",
+    "summary": "Targeted synthetic data guided by sparse-autoencoder coverage gaps.",
+    "description": "Generating targeted synthetic data for low-resource languages by using sparse autoencoders to discover and bridge cross-lingual gaps within shared embedding spaces.",
+    "tags": [
+      "Multilingual NLP",
+      "Low-Resource"
+    ],
+    "repo": "https://github.com/faizghifari/scale-resources",
+    "home": false
+  }
+]

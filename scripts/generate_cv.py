@@ -1,457 +1,221 @@
 #!/usr/bin/env python3
 """
-CV PDF Generator for Faiz Ghifari Haznitrama
-Generates ATS-friendly PDF CVs (short 1-page and long complete) from site data.
-Uses reportlab (pure Python) for PDF generation.
+Build public/cv-short.pdf (one page) and public/cv-long.pdf from src/data/*.json.
+
+    pip install reportlab
+    python scripts/generate_cv.py
+
+Layout rules that keep the PDFs ATS-readable: one column, real text only (no
+icons, images or tables), conventional section headings, embedded TrueType fonts,
+and links written out as visible text.
 """
 
 import json
-import os
-import sys
 from pathlib import Path
+from xml.sax.saxutils import escape
 
-from reportlab.lib.pagesizes import letter
-from reportlab.lib.units import inch
+from reportlab.lib.colors import HexColor
+from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
-from reportlab.lib.colors import HexColor, black
-from reportlab.platypus import (
-    SimpleDocTemplate, Paragraph, Spacer, HRFlowable, PageBreak
-)
-from reportlab.lib.enums import TA_LEFT, TA_CENTER
+from reportlab.lib.units import mm
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.platypus import CondPageBreak, Flowable, KeepTogether, Paragraph, SimpleDocTemplate
 
-# ---------------------------------------------------------------------------
-# Paths
-# ---------------------------------------------------------------------------
-BASE_DIR = Path(__file__).resolve().parent.parent
-PAPERS_JSON = BASE_DIR / "src" / "data" / "papers.json"
-OUTPUT_DIR = BASE_DIR / "public"
+ROOT = Path(__file__).resolve().parent.parent
+FONTS = Path(__file__).resolve().parent / "fonts"
 
-# ---------------------------------------------------------------------------
-# Profile data (kept in sync with src/pages/about/index.astro)
-# ---------------------------------------------------------------------------
-PROFILE = {
-    "name": "Faiz Ghifari Haznitrama",
-    "title": "Ph.D. Student at UILab, KAIST",
-    "email": "haznitrama@kaist.ac.kr / faiz.haznitrama@gmail.com",
-    "location": "Daejeon, South Korea",
-    "website": "https://faizghifari.github.io",
-}
+for name, file in [("Lato", "Regular"), ("Lato-Bold", "Bold"), ("Lato-Italic", "Italic"), ("Lato-Black", "Black")]:
+    pdfmetrics.registerFont(TTFont(name, str(FONTS / f"Lato-{file}.ttf")))
+pdfmetrics.registerFontFamily("Lato", normal="Lato", bold="Lato-Bold", italic="Lato-Italic", boldItalic="Lato-Bold")
 
-EDUCATION = [
-    {
-        "period": "2024 - Present",
-        "degree": "Ph.D. in Computer Science",
-        "institution": "Korea Advanced Institute of Science and Technology (KAIST)",
-        "detail": "UILab -- Research in multilingual NLP, reasoning under uncertainty, and human-centered AI.",
-    },
-    {
-        "period": "2021 - 2023",
-        "degree": "M.Sc. in Computer Science",
-        "institution": "Korea Advanced Institute of Science and Technology (KAIST)",
-        "detail": "Master of Computer Science at KAIST, School of Computing.",
-    },
-    {
-        "period": "2015 - 2019",
-        "degree": "B.Sc. in Informatics",
-        "institution": "Institut Teknologi Bandung (ITB)",
-        "detail": "Studied computer science with a focus on artificial intelligence and natural language processing.",
-    },
-]
+ACCENT = HexColor("#4338ca")
+INK = HexColor("#111827")
+MUTED = HexColor("#4b5563")
+MARGIN = 15 * mm
+WIDTH = A4[0] - 2 * MARGIN
 
-EXPERIENCE = [
-    {
-        "role": "Lead Researcher",
-        "org": "PT. Feedloop Global Teknologi / Feedloop.ai",
-        "location": "Indonesia",
-        "period": "Dec 2023 - Mar 2026",
-        "description": "Lead the research and development team of Feedloop. Improve the current RAG-based pipeline with an increase in performance of up to 20%. Research in making our own LLM, VLM, TTS, AutoML pipeline, and LLM-based apps.",
-    },
-    {
-        "role": "Student Researcher",
-        "org": "UILab, KAIST",
-        "location": "Daejeon, South Korea",
-        "period": "Feb 2024 - Present",
-        "description": "Conducting research on multilingual NLP, reasoning under uncertainty, and human-centered AI. Focusing on how language models can better understand and communicate across diverse linguistic contexts.",
-    },
-    {
-        "role": "NLP Engineer",
-        "org": "PT. Prosa Solusi Cerdas / Prosa.ai",
-        "location": "Indonesia",
-        "period": "Sep 2019 - Aug 2021",
-        "description": "Develop and maintain NLP-based applications/APIs. Conduct experiments in NLP (sentiment analysis, plagiarism detection, info extraction). Create and optimize resource-efficient pipeline for ML model in production.",
-    },
-    {
-        "role": "Software Engineer Intern",
-        "org": "E-Life Solutions Sdn. Bhd.",
-        "location": "Malaysia",
-        "period": "May 2018 - Aug 2018",
-        "description": "Design system architecture for Smart Hospital Asset Management System (SHAMS). Develop server using Node.js, provide communication with hospital embedded devices.",
-    },
-]
 
-SKILLS = [
-    "Python", "PyTorch", "Transformers (Hugging Face)", "LLMs",
-    "NLP", "Machine Translation", "Multilingual Models",
-    "Research Writing", "LaTeX", "Git", "Linux",
-    "Data Analysis", "Experimental Design",
-]
+def load(name):
+    return json.loads((ROOT / "src" / "data" / f"{name}.json").read_text(encoding="utf-8"))
 
-LANGUAGES = [
-    ("Indonesian", "Native"),
-    ("English", "Fluent"),
-    ("Korean", "Intermediate"),
-]
 
-# Full publication list from the research page (canonical source of truth)
-PUBLICATIONS = [
-    {
-        "title": "OLA: Output Language Alignment in Code-Switched LLM Interactions",
-        "authors": "Juhyun Oh, Haneul Yoo, Faiz Ghifari Haznitrama, Alice Oh",
-        "venue": "ACL 2026 Main Conference",
-        "year": 2026,
-    },
-    {
-        "title": "BabyBabelLM: A Multilingual Benchmark of Developmentally Plausible Training Data",
-        "authors": "Jaap Jumelet, Abdellah Fourtassi, Akari Haga, Bastian Bunzeck, Bhargav Shandilya, Diana Galvan-Sosa, Faiz Ghifari Haznitrama, et al.",
-        "venue": "EACL 2026 Main Conference",
-        "year": 2026,
-    },
-    {
-        "title": "Survey of Cultural Awareness in Language Models: Text and Beyond",
-        "authors": "Siddhesh Pawar, Junyeong Park, Jiho Jin, Arnav Arora, Junho Myung, Srishti Yadav, Faiz Ghifari Haznitrama, Inhwa Song, Alice Oh, Isabelle Augenstein",
-        "venue": "Computational Linguistics Journal",
-        "year": 2025,
-    },
-    {
-        "title": "Methodologies and Their Comparison in Complex Compound Aspect-Based Sentiment Analysis: A Survey",
-        "authors": "Faiz Ghifari Haznitrama, Ho-Jin Choi, Chin-Wan Chung",
-        "venue": "AI Open",
-        "year": 2025,
-    },
-    {
-        "title": "Can LLM Generate Culturally Relevant Commonsense QA Data? Case Study in Indonesian and Sundanese",
-        "authors": "Rifki Afina Putri, Faiz Ghifari Haznitrama, Dea Adhista, Alice Oh",
-        "venue": "EMNLP 2024 Main Conference",
-        "year": 2024,
-    },
-    {
-        "title": "Comparative Analysis of Recent Studies on Aspect-Based Sentiment Analysis",
-        "authors": "Faiz Ghifari Haznitrama, Ho-Jin Choi, Chin-Wan Chung",
-        "venue": "Annual Conference of KIPS",
-        "year": 2023,
-    },
-]
+PROFILE = load("profile")
+PUBS = load("publications")
+EXPERIENCE = load("experience")
+RESEARCH = load("research")
 
-PREPRINTS = [
-    {
-        "title": "A Neuropsychologically Grounded Evaluation of LLM Cognitive Abilities",
-        "authors": "Faiz Ghifari Haznitrama, Faeyza Rishad Ardi, Alice Oh",
-        "venue": "arXiv Preprint",
-        "year": 2026,
-    },
-]
 
-THESES = [
-    {
-        "title": "Addressing Hallucination in Abstractive Dialogue Summarization via Span Identification and Correction",
-        "authors": "Faiz Ghifari Haznitrama, Ho-Jin Choi, Chin-Wan Chung",
-        "venue": "Master's Thesis, KAIST",
-        "year": 2023,
-    },
-    {
-        "title": "Indonesian Qur'an Verse Extractor",
-        "authors": "Faiz Ghifari Haznitrama",
-        "venue": "Bachelor's Thesis, ITB",
-        "year": 2019,
-    },
-]
+def styles(size):
+    base = dict(fontName="Lato", fontSize=size, leading=size * 1.32, textColor=INK)
+    return {
+        "body": ParagraphStyle("body", **base),
+        "muted": ParagraphStyle("muted", **{**base, "textColor": MUTED}),
+        "bullet": ParagraphStyle("bullet", **{**base, "leftIndent": 10, "bulletIndent": 1, "bulletFontName": "Lato", "spaceAfter": 2.6}),
+        "name": ParagraphStyle("name", fontName="Lato-Black", fontSize=25, leading=29, textColor=INK),
+        "role": ParagraphStyle("role", **{**base, "fontName": "Lato-Bold", "fontSize": size + 1.8, "leading": (size + 1.8) * 1.4, "textColor": ACCENT}),
+    }
 
-# ---------------------------------------------------------------------------
-# Styles
-# ---------------------------------------------------------------------------
-ACCENT = HexColor("#2563eb")  # indigo-600
-DARK = HexColor("#111827")    # gray-900
-MID = HexColor("#4b5563")     # gray-600
-LIGHT = HexColor("#6b7280")   # gray-500
 
-STYLE_NAME = ParagraphStyle(
-    "Name",
-    fontName="Helvetica-Bold",
-    fontSize=22,
-    leading=26,
-    textColor=DARK,
-    alignment=TA_CENTER,
-    spaceAfter=2,
-)
+class Section(Flowable):
+    """Upper-case heading in the accent colour with a rule running to the margin."""
 
-STYLE_CONTACT = ParagraphStyle(
-    "Contact",
-    fontName="Helvetica",
-    fontSize=9,
-    leading=13,
-    textColor=MID,
-    alignment=TA_CENTER,
-    spaceAfter=4,
-)
+    def __init__(self, title, size):
+        super().__init__()
+        self.title, self.size = title.upper(), size + 1
+        self.spaceBefore, self.spaceAfter = size * 0.9, size * 0.45
 
-STYLE_SECTION = ParagraphStyle(
-    "Section",
-    fontName="Helvetica-Bold",
-    fontSize=12,
-    leading=15,
-    textColor=DARK,
-    spaceBefore=8,
-    spaceAfter=3,
-)
+    def wrap(self, *_):
+        return WIDTH, self.size * 1.2
 
-STYLE_SUBSECTION = ParagraphStyle(
-    "Subsection",
-    fontName="Helvetica-Bold",
-    fontSize=10,
-    leading=13,
-    textColor=DARK,
-    spaceBefore=4,
-    spaceAfter=1,
-)
+    def draw(self):
+        c = self.canv
+        c.setFillColor(ACCENT)
+        c.setFont("Lato-Black", self.size)
+        c.drawString(0, 2, self.title)
+        x = pdfmetrics.stringWidth(self.title, "Lato-Black", self.size) + 7
+        c.setStrokeColor(HexColor("#c7d2fe"))
+        c.setLineWidth(0.9)
+        c.line(x, 2 + self.size * 0.34, WIDTH, 2 + self.size * 0.34)
 
-STYLE_BODY = ParagraphStyle(
-    "Body",
-    fontName="Helvetica",
-    fontSize=9,
-    leading=12,
-    textColor=DARK,
-    spaceAfter=2,
-)
 
-STYLE_BODY_INDENT = ParagraphStyle(
-    "BodyIndent",
-    fontName="Helvetica",
-    fontSize=9,
-    leading=12,
-    textColor=DARK,
-    leftIndent=18,
-    spaceAfter=2,
-)
+def heading(s, title, place, start, end):
+    """Dates stay on the same line of text as their entry, so parsers keep them together."""
+    return Paragraph(f'<b>{escape(title)}</b>, {escape(place)}  <font color="#4338ca">|</font>  '
+                     f'<font color="#4b5563">{start} – {end}</font>', s["body"])
 
-STYLE_PUB_TITLE = ParagraphStyle(
-    "PubTitle",
-    fontName="Helvetica-Bold",
-    fontSize=9,
-    leading=12,
-    textColor=DARK,
-    leftIndent=18,
-    spaceAfter=0,
-)
 
-STYLE_PUB_AUTHORS = ParagraphStyle(
-    "PubAuthors",
-    fontName="Helvetica",
-    fontSize=9,
-    leading=12,
-    textColor=MID,
-    leftIndent=18,
-    spaceAfter=0,
-)
+def link(url, text=None):
+    text = text or url.replace("https://", "").replace("mailto:", "")
+    return f'<a href="{escape(url)}" color="#4338ca">{escape(text)}</a>'
 
-STYLE_PUB_VENUE = ParagraphStyle(
-    "PubVenue",
-    fontName="Helvetica-Oblique",
-    fontSize=9,
-    leading=12,
-    textColor=MID,
-    leftIndent=18,
-    spaceAfter=4,
-)
 
-STYLE_COMPACT = ParagraphStyle(
-    "Compact",
-    fontName="Helvetica",
-    fontSize=8.5,
-    leading=11,
-    textColor=DARK,
-    spaceAfter=1,
-)
-
-STYLE_COMPACT_INDENT = ParagraphStyle(
-    "CompactIndent",
-    fontName="Helvetica",
-    fontSize=8.5,
-    leading=11,
-    textColor=DARK,
-    leftIndent=18,
-    spaceAfter=1,
-)
-
-HR = HRFlowable(width="100%", thickness=0.5, color=HexColor("#d1d5db"), spaceBefore=2, spaceAfter=4)
-
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
-
-def section_header(text: str) -> list:
-    return [Paragraph(text, STYLE_SECTION), HR]
-
-def contact_line() -> Paragraph:
-    parts = [
-        PROFILE["email"],
-        " | ",
-        PROFILE["location"],
-        " | ",
-        PROFILE["website"],
+def header(s):
+    p = PROFILE
+    contact = [escape(p["location"])] + [link("mailto:" + e) for e in p["emails"]]
+    web = [link(p["website"]), link(p["links"]["github"]), link(p["links"]["scholar"], "Google Scholar")]
+    return [
+        Paragraph(escape(p["name"]), s["name"]),
+        Paragraph(escape(p["role"]), s["role"]),
+        Paragraph("  |  ".join(contact), s["muted"]),
+        Paragraph("  |  ".join(web), s["muted"]),
     ]
-    return Paragraph("".join(parts), STYLE_CONTACT)
 
 
-def build_short_cv(story: list):
-    """Build the 1-page short CV."""
-
-    # Header
-    story.append(Paragraph(PROFILE["name"], STYLE_NAME))
-    story.append(Paragraph(PROFILE["title"], STYLE_CONTACT))
-    story.append(contact_line())
-    story.append(Spacer(1, 6))
-
-    # Education
-    story.extend(section_header("Education"))
-    for edu in EDUCATION:
-        line = f"<b>{edu['degree']}</b> -- {edu['institution']}  <i>({edu['period']})</i>"
-        story.append(Paragraph(line, STYLE_BODY_INDENT))
-
-    # Experience
-    story.extend(section_header("Experience"))
-    for exp in EXPERIENCE:
-        line = f"<b>{exp['role']}</b> -- {exp['org']}  <i>({exp['period']})</i>"
-        story.append(Paragraph(line, STYLE_BODY_INDENT))
-
-    # Selected Publications (top 4 by recency)
-    story.extend(section_header("Selected Publications"))
-    top_pubs = sorted(PUBLICATIONS, key=lambda p: p["year"], reverse=True)[:4]
-    for pub in top_pubs:
-        story.append(Paragraph(f"<b>{pub['title']}</b>", STYLE_PUB_TITLE))
-        story.append(Paragraph(pub["authors"], STYLE_PUB_AUTHORS))
-        story.append(Paragraph(pub["venue"], STYLE_PUB_VENUE))
-
-    # Skills
-    story.extend(section_header("Skills"))
-    story.append(Paragraph(", ".join(SKILLS[:10]), STYLE_BODY_INDENT))
-
-    # Languages
-    story.extend(section_header("Languages"))
-    lang_str = " | ".join(f"{name} ({level})" for name, level in LANGUAGES)
-    story.append(Paragraph(lang_str, STYLE_BODY_INDENT))
+def section(story, title, size, items):
+    story.append(CondPageBreak(60))
+    story.append(Section(title, size))
+    story.extend(items)
 
 
-def build_long_cv(story: list):
-    """Build the complete long CV."""
-
-    # Header
-    story.append(Paragraph(PROFILE["name"], STYLE_NAME))
-    story.append(Paragraph(PROFILE["title"], STYLE_CONTACT))
-    story.append(contact_line())
-    story.append(Spacer(1, 6))
-
-    # Education
-    story.extend(section_header("Education"))
-    for edu in EDUCATION:
-        story.append(Paragraph(f"<b>{edu['degree']}</b>", STYLE_BODY_INDENT))
-        story.append(Paragraph(f"{edu['institution']}  <i>({edu['period']})</i>", STYLE_BODY_INDENT))
-        story.append(Paragraph(edu["detail"], STYLE_BODY_INDENT))
-        story.append(Spacer(1, 2))
-
-    # Experience
-    story.extend(section_header("Experience"))
-    for exp in EXPERIENCE:
-        story.append(Paragraph(f"<b>{exp['role']}</b>", STYLE_BODY_INDENT))
-        story.append(Paragraph(f"{exp['org']}  --  {exp['location']}  <i>({exp['period']})</i>", STYLE_BODY_INDENT))
-        story.append(Paragraph(exp["description"], STYLE_BODY_INDENT))
-        story.append(Spacer(1, 2))
-
-    # Publications
-    story.extend(section_header("Publications"))
-    for pub in PUBLICATIONS:
-        story.append(Paragraph(f"<b>{pub['title']}</b>", STYLE_PUB_TITLE))
-        story.append(Paragraph(pub["authors"], STYLE_PUB_AUTHORS))
-        story.append(Paragraph(pub["venue"], STYLE_PUB_VENUE))
-
-    # Preprints
-    if PREPRINTS:
-        story.extend(section_header("Preprints"))
-        for pub in PREPRINTS:
-            story.append(Paragraph(f"<b>{pub['title']}</b>", STYLE_PUB_TITLE))
-            story.append(Paragraph(pub["authors"], STYLE_PUB_AUTHORS))
-            story.append(Paragraph(pub["venue"], STYLE_PUB_VENUE))
-
-    # Theses
-    if THESES:
-        story.extend(section_header("Theses"))
-        for pub in THESES:
-            story.append(Paragraph(f"<b>{pub['title']}</b>", STYLE_PUB_TITLE))
-            story.append(Paragraph(pub["authors"], STYLE_PUB_AUTHORS))
-            story.append(Paragraph(pub["venue"], STYLE_PUB_VENUE))
-
-    # Research Interests
-    story.extend(section_header("Research Interests"))
-    interests = [
-        "Multilingual NLP",
-        "Reasoning Under Uncertainty",
-        "Human-Centered AI",
-        "Machine Translation",
-    ]
-    for interest in interests:
-        story.append(Paragraph(f"• {interest}", STYLE_BODY_INDENT))
-
-    # Skills
-    story.extend(section_header("Skills & Technologies"))
-    story.append(Paragraph(", ".join(SKILLS), STYLE_BODY_INDENT))
-
-    # Languages
-    story.extend(section_header("Languages"))
-    for name, level in LANGUAGES:
-        story.append(Paragraph(f"{name} -- {level}", STYLE_BODY_INDENT))
+def education(s, detail):
+    out = []
+    for e in PROFILE["education"]:
+        block = [
+            heading(s, e["degree"], e["institution"], e["start"], e["end"])
+        ]
+        if detail:
+            thesis = next((p for p in PUBS if p["type"] == "thesis" and str(p["year"]) == e["end"]), None)
+            text = f"Thesis: <i>{escape(thesis['title'])}</i>" if thesis else escape(e["detail"].replace(" — ", ": "))
+            block.append(Paragraph(text, s["muted"]))
+        out.append(KeepTogether(block))
+    return out
 
 
-def generate_pdf(filename: str, builder_fn):
-    """Generate a single PDF file."""
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    filepath = OUTPUT_DIR / filename
-    doc = SimpleDocTemplate(
-        str(filepath),
-        pagesize=letter,
-        topMargin=0.75 * inch,
-        bottomMargin=0.75 * inch,
-        leftMargin=1 * inch,
-        rightMargin=1 * inch,
-    )
-    story = []
-    builder_fn(story)
-    doc.build(story)
-    print(f"  Generated: {filepath}")
+def experience(s, max_bullets, entries):
+    out = []
+    for e in entries:
+        block = [
+            heading(s, e["role"], e["org"].split(" / ")[0], e["start"], e["end"])
+        ]
+        block += [Paragraph(escape(b), s["bullet"], bulletText="•") for b in e["bullets"][:max_bullets]]
+        out.append(KeepTogether(block))
+    return out
 
 
-def main():
-    print("CV PDF Generator")
-    print("=" * 40)
-
-    # Optionally read papers.json to verify it exists (but we use hardcoded
-    # canonical data from the research page for consistency)
-    if PAPERS_JSON.exists():
-        with open(PAPERS_JSON) as f:
-            data = json.load(f)
-        print(f"  papers.json found ({data.get('paper_count', 0)} publications, "
-              f"{len(data.get('preprints', []))} preprints)")
+def publication(s, p, short):
+    authors = p["authors"]
+    me = authors.index(PROFILE["name"])
+    cut = max(me + 1, 3 if short else 6)
+    if p.get("truncateAuthors") and len(authors) > cut:
+        authors = authors[:cut] + ["et al."]
+    names = ", ".join(f"<b>{escape(a)}</b>" if a == PROFILE["name"] else escape(a) for a in authors)
+    if not names.endswith("."):
+        names += "."
+    links = p["links"]
+    url = next((links[k] for k in ("acl", "arxiv", "doi", "koreascience", "openreview", "pdf") if k in links), None)
+    if p["type"] == "preprint":
+        arxiv = links.get("arxiv", "").rsplit("/", 1)[-1]
+        venue = f"arXiv:{arxiv} ({p['year']})"
     else:
-        print("  papers.json not found -- using embedded data from research page")
+        venue = f"{p['venue']}" if str(p["year"]) in p["venue"] else f"{p['venue']}, {p['year']}"
+    ref = f"  {link(url, 'link')}" if url else ""
+    return Paragraph(
+        f"<b>{escape(p['title'])}</b><br/>{names} <i>{escape(venue)}</i>.{ref}",
+        s["bullet"], bulletText="•")
 
-    print()
-    print("Generating short CV (1-page)...")
-    generate_pdf("cv-short.pdf", build_short_cv)
 
-    print("Generating long CV (complete)...")
-    generate_pdf("cv-long.pdf", build_long_cv)
+def publications(s, entries, short):
+    return [publication(s, p, short) for p in entries]
 
-    print()
-    print("Done! PDFs saved to public/")
+
+def skills(s):
+    out = [Paragraph(f"<b>{escape(k)}:</b> {escape(', '.join(v))}", s["body"]) for k, v in PROFILE["skills"].items()]
+    langs = ", ".join(f"{n} ({lvl.lower()})" for n, lvl in PROFILE["languages"])
+    out.append(Paragraph(f"<b>Languages:</b> {escape(langs)}", s["body"]))
+    return out
+
+
+def build(path, story, title):
+    def footer(canvas, doc):
+        if doc.page > 1:
+            canvas.setFont("Lato", 8)
+            canvas.setFillColor(MUTED)
+            canvas.drawRightString(A4[0] - MARGIN, 8 * mm, f"{PROFILE['name']}, page {doc.page}")
+
+    doc = SimpleDocTemplate(
+        str(path), pagesize=A4, leftMargin=MARGIN, rightMargin=MARGIN, topMargin=12 * mm, bottomMargin=12 * mm,
+        title=title, author=PROFILE["name"], subject=PROFILE["role"],
+        keywords=", ".join(PROFILE["interests"]), invariant=1)
+    # invariant=1: identical input gives an identical file, so git only sees real changes
+    doc.build(story, onFirstPage=footer, onLaterPages=footer)
+    return doc.page
+
+
+def short_cv():
+    size = 9.6
+    s = styles(size)
+    story = header(s)
+    section(story, "Summary", size, [Paragraph(escape(PROFILE["summary"]), s["body"])])
+    section(story, "Education", size, education(s, detail=False))
+    section(story, "Selected Publications", size,
+            publications(s, [p for p in PUBS if p.get("selected")], short=True))
+    # the internship is left to the long CV
+    section(story, "Experience", size, experience(s, 2, [e for e in EXPERIENCE if "Intern" not in e["role"]]))
+    section(story, "Skills", size, skills(s))
+    return build(ROOT / "public" / "cv-short.pdf", story, f"{PROFILE['name']} - CV")
+
+
+def long_cv():
+    size = 10
+    s = styles(size)
+    story = header(s)
+    section(story, "Summary", size, [Paragraph(escape(PROFILE["summary"]), s["body"])])
+    section(story, "Research Interests", size, [Paragraph(escape(", ".join(PROFILE["interests"])), s["body"])])
+    section(story, "Education", size, education(s, detail=True))
+    section(story, "Publications", size,
+            publications(s, [p for p in PUBS if p["type"] not in ("preprint", "thesis")], short=False))
+    section(story, "Preprints", size, publications(s, [p for p in PUBS if p["type"] == "preprint"], short=False))
+    section(story, "Experience", size, experience(s, 5, EXPERIENCE))
+    section(story, "Ongoing Research", size, [
+        Paragraph(f"<b>{escape(r['title'])}.</b> {escape(r['summary'])}  {link(r['repo'], 'repository')}",
+                  s["bullet"], bulletText="•") for r in RESEARCH])
+    section(story, "Skills", size, skills(s))
+    return build(ROOT / "public" / "cv-long.pdf", story, f"{PROFILE['name']} - Full CV")
 
 
 if __name__ == "__main__":
-    main()
+    short_pages, long_pages = short_cv(), long_cv()
+    print(f"cv-short.pdf: {short_pages} page(s); cv-long.pdf: {long_pages} page(s)")
+    if short_pages != 1:
+        raise SystemExit("The short CV must fit one page: trim 'selected' publications or experience bullets.")

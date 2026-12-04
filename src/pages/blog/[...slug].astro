@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import MdxPostLayout from '../../layouts/MdxPostLayout.astro';
 
-export async function getStaticPaths({ paginate }) {
+export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
   return posts.map(post => ({
     params: { slug: post.slug },
@@ -11,18 +11,16 @@ export async function getStaticPaths({ paginate }) {
 }
 
 const { post } = Astro.props;
-const MDXContent = (await import(`../../content/blog/${post.slug}.mdx`)).default;
-
-const defaultCover = '/cover-default.svg';
-const cover = post.data.cover || defaultCover;
+const { Content } = await post.render();
 ---
 
 <MdxPostLayout
   title={post.data.title}
+  slug={post.slug}
+  description={post.data.description}
   date={post.data.date.toISOString()}
   tags={post.data.tags}
-  cover={cover}
-  format={post.data.format}
+  cover={post.data.cover}
 >
-  <MDXContent />
+  <Content />
 </MdxPostLayout>

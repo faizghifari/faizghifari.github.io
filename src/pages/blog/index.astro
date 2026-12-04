@@ -57,14 +57,14 @@ const defaultCover = '/cover-default.svg';
 
     <!-- Posts Grid -->
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 md:py-12">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8" id="posts-list">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="posts-list">
         {sortedPosts.map(post => {
           const cover = post.data.cover || defaultCover;
-          const dateStr = post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-          const formatLabel = post.data.format === 'note' ? 'Quick Note' : post.data.format === 'photo' ? 'Photo' : 'Article';
+          const dateStr = post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+          const formatLabel = post.data.format === 'note' ? 'Quick Note' : post.data.format === 'photo' ? 'Photo' : null;
 
           return (
-            <a href={`/blog/${post.slug}`} class="blog-card group">
+            <a href={`/blog/${post.slug}`} class="blog-card group" data-tags={post.data.tags.join('|')}>
               {/* Cover Image */}
               <div class="relative overflow-hidden">
                 <img
@@ -75,11 +75,11 @@ const defaultCover = '/cover-default.svg';
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 {/* Format badge */}
-                <div class="absolute top-3 left-3">
+                {formatLabel && <div class="absolute top-3 left-3">
                   <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-black/50 text-white backdrop-blur-sm">
                     {formatLabel}
                   </span>
-                </div>
+                </div>}
               </div>
 
               {/* Card Body */}
@@ -123,25 +123,25 @@ const defaultCover = '/cover-default.svg';
       const filterBtns = document.querySelectorAll('#tag-filters button');
       const posts = document.querySelectorAll('#posts-list > a');
 
+      function apply(tag) {
+        filterBtns.forEach(b => b.classList.toggle('active', b.dataset.tag === tag));
+        posts.forEach(post => {
+          const show = tag === 'all' || post.dataset.tags.split('|').includes(tag);
+          post.style.display = show ? '' : 'none';
+        });
+      }
+
       filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
           const tag = btn.dataset.tag;
-
-          filterBtns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-
-          posts.forEach(post => {
-            const postTags = post.querySelectorAll('.tag-pill');
-            const postTagList = Array.from(postTags).map(t => t.textContent);
-
-            if (tag === 'all' || postTagList.some(t => t.includes(tag))) {
-              post.style.display = '';
-            } else {
-              post.style.display = 'none';
-            }
-          });
+          history.replaceState(null, '', tag === 'all' ? location.pathname : `?tag=${encodeURIComponent(tag)}`);
+          apply(tag);
         });
       });
+
+      // Tag links on post pages arrive as /blog?tag=name
+      const wanted = new URLSearchParams(location.search).get('tag');
+      if (wanted && [...filterBtns].some(b => b.dataset.tag === wanted)) apply(wanted);
     });
   </script>
 </BlogLayout>

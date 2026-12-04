@@ -1,84 +1,61 @@
 ---
-import BaseLayout from './BaseLayout.astro';
+import BlogLayout from './BlogLayout.astro';
 import KaTeXRenderer from '../components/KaTeXRenderer.astro';
 import { getCollection } from 'astro:content';
 
 interface Props {
+  slug: string;
   title: string;
+  description?: string;
   date: string;
   tags?: string[];
   cover?: string;
-  format?: 'article' | 'note' | 'photo';
 }
 
-const { title, date, tags = [], cover, format = 'article' } = Astro.props;
+const { slug, title, description, date, tags = [], cover } = Astro.props;
 
-// Get related posts (same tags, excluding current)
+const dateLabel = new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+// Related posts: most shared tags first, never the post being read
 const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const shared = (t: string[]) => t.filter(x => tags.includes(x)).length;
 const relatedPosts = allPosts
-  .filter(p => {
-    const postTags = p.data.tags;
-    return tags.some(t => postTags.includes(t));
-  })
-  .slice(0, 3);
+  .filter(p => p.slug !== slug && shared(p.data.tags) > 0)
+  .sort((a, b) => shared(b.data.tags) - shared(a.data.tags) || b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 2);
 ---
 
-<BaseLayout title={title} description={`Blog post: ${title}`}>
+<BlogLayout
+  title={title}
+  description={description || `Blog post: ${title}`}
+  image={cover}
+  type="article"
+  lang={tags.includes('indonesia') ? 'id' : 'en'}
+>
   <article class="bg-white dark:bg-slate-900">
     <!-- Reading Progress Bar -->
     <div class="reading-progress-bar" id="readingProgress"></div>
 
-    <!-- Hero Section -->
+    <!-- Cover is shown whole: the artwork often carries its own lettering -->
     {cover && (
-      <div class="post-hero">
-        <img src={cover} alt={title} class="post-hero-image" />
-        <div class="post-hero-overlay"></div>
-        <div class="post-hero-content flex flex-col items-center text-center">
-          {tags.length > 0 && (
-            <div class="flex flex-wrap justify-center gap-2 mb-6">
-              {tags.map((tag: string) => (
-                <a href={`/blog?tag=${encodeURIComponent(tag)}`} class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-white/20 text-white backdrop-blur-sm hover:bg-white/30 transition-colors no-underline">
-                  {tag}
-                </a>
-              ))}
-            </div>
-          )}
-          <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight mb-4 drop-shadow-lg max-w-4xl">
-            {title}
-          </h1>
-          <div class="flex items-center gap-4 text-sm text-white/80">
-            <time datetime={date}>
-              {new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
-            </time>
-          </div>
-        </div>
+      <div class="max-w-5xl mx-auto sm:px-6 sm:pt-6">
+        <img src={cover} alt="" class="post-cover" />
       </div>
     )}
 
     <!-- Post Content -->
     <div class="max-w-3xl mx-auto px-4 sm:px-6 py-10 md:py-14">
-      <!-- Header (if no hero) -->
-      {!cover && (
-        <header class="mb-10 text-center">
-          {tags.length > 0 && (
-            <div class="flex flex-wrap justify-center gap-2 mb-4">
-              {tags.map((tag: string) => (
-                <a href={`/blog?tag=${encodeURIComponent(tag)}`} class="tag-pill no-underline">
-                  {tag}
-                </a>
-              ))}
-            </div>
-          )}
-          <h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4 leading-tight max-w-3xl mx-auto">
-            {title}
-          </h1>
-          <div class="flex items-center justify-center gap-3 text-sm text-gray-500 dark:text-gray-400">
-            <time datetime={date}>
-              {new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
-            </time>
+      <header class="mb-10 text-center">
+        <time datetime={date} class="block text-sm text-gray-500 dark:text-gray-400 mb-3">{dateLabel}</time>
+        <h1 class="post-title text-3xl md:text-5xl text-gray-900 dark:text-white leading-tight mb-5">{title}</h1>
+        {tags.length > 0 && (
+          <div class="flex flex-wrap justify-center gap-2">
+            {tags.map((tag: string) => (
+              <a href={`/blog?tag=${encodeURIComponent(tag)}`} class="tag-pill no-underline">{tag}</a>
+            ))}
           </div>
-        </header>
-      )}
+        )}
+      </header>
 
       <!-- Content -->
       <div class="blog-prose">
@@ -138,4 +115,4 @@ const relatedPosts = allPosts
       updateProgress();
     });
   </script>
-</BaseLayout>
+</BlogLayout>

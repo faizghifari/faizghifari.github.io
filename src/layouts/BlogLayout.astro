@@ -4,12 +4,16 @@ import BaseLayout from './BaseLayout.astro';
 export interface Props {
   title: string;
   description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  lang?: string;
 }
 
-const { title, description = 'Blog by Faiz Ghifari Haznitrama.' } = Astro.props;
+const { title, description = 'Blog by Faiz Ghifari Haznitrama.', image, type, lang } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} image={image} type={type} lang={lang}>
+  <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" />
   <slot />
 </BaseLayout>
 
@@ -28,18 +32,62 @@ const { title, description = 'Blog by Faiz Ghifari Haznitrama.' } = Astro.props;
 
   /* Blog typography - serif for long-form reading */
   .blog-prose {
-    font-family: 'Georgia', 'Times New Roman', serif;
-    font-size: 1.125rem;
-    line-height: 1.8;
+    font-family: 'Alegreya', 'Georgia', 'Times New Roman', serif;
+    font-size: 1.25rem;
+    line-height: 1.75;
     color: #374151;
   }
 
   .blog-prose p {
     margin-bottom: 1.5rem;
+    /* Arabic paragraphs lay out right-to-left on their own */
+    unicode-bidi: plaintext;
   }
 
+  .post-cover {
+    display: block;
+    max-width: 100%;
+    max-height: 70vh;
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .post-title,
+  .blog-prose h2,
+  .blog-prose h3,
+  .blog-prose h4,
+  .blog-card h2 {
+    font-family: 'Playfair Display', 'Georgia', serif;
+  }
+
+  .blog-prose > div { margin-bottom: 1.5rem; unicode-bidi: plaintext; }
+  .blog-prose .center { text-align: center; }
+  .blog-prose .small { font-size: 0.85em; }
+  .blog-prose .large { font-size: 1.4em; }
+  .blog-prose small { font-size: 0.8em; }
+  .blog-prose h4 { font-size: 1.2rem; margin: 1.5rem 0 0.75rem; }
+
+  /* Deliberately hidden lines: readers find them by selecting the text */
+  .blog-prose .hidden-ink,
+  .blog-prose .hidden-ink * { color: transparent; }
+  .blog-prose .hidden-ink::selection,
+  .blog-prose .hidden-ink *::selection { color: #fff; background: #6366f1; }
+
+  .blog-prose img { max-width: 100%; height: auto; margin-left: auto; margin-right: auto; }
+  .blog-prose ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 1.5rem; }
+  .blog-prose ol { list-style: decimal; padding-left: 1.5rem; margin-bottom: 1.5rem; }
+  .blog-prose hr { margin: 2.5rem 0; opacity: 0.3; }
+
+  .blog-prose .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.5rem;
+    margin: 2rem 0;
+  }
+  .blog-prose .gallery img { width: 100%; height: 100%; object-fit: cover; margin: 0; }
+
   .blog-prose h2 {
-    font-family: 'Inter', sans-serif;
     font-size: 1.75rem;
     font-weight: 700;
     margin-top: 2.5rem;
@@ -48,7 +96,6 @@ const { title, description = 'Blog by Faiz Ghifari Haznitrama.' } = Astro.props;
   }
 
   .blog-prose h3 {
-    font-family: 'Inter', sans-serif;
     font-size: 1.375rem;
     font-weight: 600;
     margin-top: 2rem;
@@ -130,41 +177,6 @@ const { title, description = 'Blog by Faiz Ghifari Haznitrama.' } = Astro.props;
     color: #e2e8f0;
   }
 
-  /* Hero section styles */
-  .post-hero {
-    position: relative;
-    width: 100%;
-    min-height: 400px;
-    display: flex;
-    align-items: flex-end;
-    overflow: hidden;
-  }
-
-  .post-hero-image {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 0;
-  }
-
-  .post-hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.1) 100%);
-    z-index: 1;
-  }
-
-  .post-hero-content {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 3rem 1.5rem;
-  }
-
   /* Blog card styles */
   .blog-card {
     display: block;
@@ -192,9 +204,14 @@ const { title, description = 'Blog by Faiz Ghifari Haznitrama.' } = Astro.props;
 
   .blog-card-image {
     width: 100%;
-    aspect-ratio: 16/9;
-    object-fit: cover;
+    aspect-ratio: 1;
+    object-fit: contain;
     display: block;
+    background: #f3f4f6;
+  }
+
+  .dark .blog-card-image {
+    background: #0f172a;
   }
 
   .blog-card-body {

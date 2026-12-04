@@ -1,13 +1,18 @@
 ---
-title: "ghost"
-description: "Langkah kaki terdengar di sepanjang lorong berbalut marmer krem yang amat mengkilap. Sayup-sayup iringan instrumen jazz mengiringi gerakan ditengah sepi…"
+title: ghost
 date: 2019-08-31
-tags: ['reflection', 'life', 'indonesia']
+description: >-
+  Langkah kaki terdengar di sepanjang lorong berbalut marmer krem yang amat
+  mengkilap. Sayup-sayup iringan instrumen jazz mengiringi gerakan ditengah
+  sepi…
+tags:
+  - reflection
+  - life
+  - indonesia
+cover: /images/blog/ghost/cover.png
 draft: false
-cover: "/images/blog/ghost/cover.png"
 ---
-
-<div class="small">Bismillah</div>
+<div class="small"><p>Bismillah</p></div>
 
 Langkah kaki terdengar di sepanjang lorong berbalut marmer krem yang amat mengkilap. Sayup-sayup iringan instrumen *jazz* mengiringi gerakan ditengah sepi. Sebuah *keycard* dalam genggaman tangan kugunakan untuk membuka pintu dihadapan, untuk kemudian melangkah masuk kedalam sebuah ruangan yang cukup mewah nan rapi.
 
@@ -63,7 +68,7 @@ untuk bertanya padaku,
 
 .
 
-<div class="hidden-ink"><strong>kenapa melangkah pergi?</strong></div>
+<div class="hidden-ink"><p><strong>kenapa melangkah pergi? test</strong></p></div>
 
 .
 

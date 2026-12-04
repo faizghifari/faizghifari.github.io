@@ -9,9 +9,9 @@ cover: "/images/blog/seperti-seharusnya/cover.png"
 
 03.21 A.M.
 
-\*<em>TUUUUUT\*</em>\
-\*<em>TUUUUUT\*</em>\
-\*<em>TUUUUUT\*</em>
+\**TUUUUUT\**\
+\**TUUUUUT\**\
+\**TUUUUUT\**
 
 “*Halo.*“
 
@@ -25,7 +25,7 @@ cover: "/images/blog/seperti-seharusnya/cover.png"
 
 “Kabarin kalo udah OTW dari Lengkong.”
 
-<em>\*TUT\*</em>
+*\*TUT\**
 
 Aku berdiri. Berjalan menuju depan kaca diatas *excel* kecil, dan menatap wajah kusut serta rambut berantakan ku. Kuambil *mug* putih yang kuterima sebagai hadiah dari seseorang, lalu mengambil segelas air dan meminumnya. Dilanjutkan dengan *my default activity* yang sudah terprogram dalam tubuh ketika bangun sepagi ini. Yang sebenarnya, sebuah rutinitas pagi yang berjalan terlalu pagi dari biasanya.
 
@@ -75,8 +75,8 @@ Selesai shalat shubuh, aku bergegas menuju *boarding gate* bersama rekanku. Meng
 
 Rekanku melangkah ke meja *boarding*, lalu bergegas ke peron tempat keretanya menunggu. Aku berbalik, berjalan pelan menuju salah satu toko ritel kecil tempatku biasa membeli sesuatu ketika di stasiun. Kuambil sebotol kecil minuman ion yang sepertinya akan menjadi salah satu favoritku, setelah ku mencobanya kemarin malam. Kemudian bergegas menuju tempat parkir dan langsung naik ke Terios. Membersihkan beberapa hal di dalam mobil seperti sampah dan sisa makanan, merapikan *power bank* ku serta kabelnya, dan mengeluarkan kartu *Flazz* untuk bayar parkir.
 
-<em>Sudah terlalu lama sendiri\~</em>\
-<em>Sudah terlalu lama aku asik sendiri\~</em>
+*Sudah terlalu lama sendiri\~*\
+*Sudah terlalu lama aku asik sendiri\~*
 
 Aku tersenyum kecil.
 

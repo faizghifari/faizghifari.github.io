@@ -37,7 +37,7 @@ Dan tidak ada lagi kebahagiaan yang membuatku lebih bahagia di hari itu, kecuali
 
 Artinya, meskipun Tugas Akhir ku belum selesai, aku sudah mempunyai modal pasca-kampus yang cukup. Telah diterima bekerja, dengan *offering* gaji yang bagiku sangat cukup untuk *fresh graduate*, dengan poin *plus* kantor yang berada di Bandung.
 
-<em>It always been my dreams and plan, **to work in Bandung with suitable salary.** **So I could not be happier than this!**</em>
+*It always been my dreams and plan, **to work in Bandung with suitable salary.** **So I could not be happier than this!***
 
 Saat itu, yang terpikir olehku adalah aku ingin sekali untuk berbagi cerita, berbagi kebahagiaan tentang bagaimana ini semua bisa terjadi. Kamu harus tau, pekerjaan ini aku dapatkan tanpa melamar. Senin lalu, secara tiba-tiba ada seseorang yang mengontakku dan menawariku pekerjaan ini, tanpa pernah aku sangka akan benar-benar terjadi.
 
@@ -107,19 +107,19 @@ Aku merasa **hampa**.
 
 Tidak tau apa sebabnya. Lebih tepatnya, mencoba menepis pikiran buruk-ku dengan berdalih tidak tau apa sebabnya.
 
-<em>Saat itu, aku hanya merasa, menjadi orang yang **hadir di waktu yang salah**. Juga menjadi orang yang **tidak hadir di waktu yang salah.**</em>
+*Saat itu, aku hanya merasa, menjadi orang yang **hadir di waktu yang salah**. Juga menjadi orang yang **tidak hadir di waktu yang salah.***
 
 Ketika aku berharap dari sekian banyak lingkaran pertemanan yang kumiliki, ada satu saja, satuu saja, atau satu orang saja, yang bisa menyesuaikan kegiatan *refresh* terhadap kesibukanku belakangan ini di waktu yang dimana aku sudah menyampaikan keluangan waktuku.
 
-<em>Nyatanya **ekspektasi itu melambung terlalu tinggi.**</em>
+*Nyatanya **ekspektasi itu melambung terlalu tinggi.***
 
 Disaat aku sedang senang, bahagia, dan ingin berbagi kebahagiaan itu dengan harapan bisa membuat orang lain senang juga.
 
-<em>Nyatanya **orang lain itu tak ada.**</em>
+*Nyatanya **orang lain itu tak ada.***
 
 Disaat aku ingin berbagi senyum yang jarang sekali merekah di sela-sela kesibukan.
 
-<em>Nyatanya **senyum itu tidak muncul.**</em>
+*Nyatanya **senyum itu tidak muncul.***
 
 .
 
@@ -177,7 +177,7 @@ Dan apakah kamu tau? Apa yang biasanya terjadi oleh orang-orang yang terlalu lam
 
 Iya.
 
-<strong>*Jatuh*.</strong>
+***Jatuh*.**
 
 Dan sayangnya aku tidak mempersiapkan itu.
 
@@ -187,9 +187,9 @@ Aku rusak.
 
 Aku hancur.
 
-Karena jatuh <em>**terlalu keras**</em>.
+Karena jatuh ***terlalu keras***.
 
-<em>**Amat sangat keras.**</em>
+***Amat sangat keras.***
 
 .
 

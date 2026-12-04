@@ -15,7 +15,7 @@ Sarapan semangkuk regal plus susu tersebut membuat saya sedikit berpikir, ini ad
 
 Sebenarnya ada alasan dibalik sarapan semangkuk regal tersebut, yang membuat saya cukup terenung mengenai hal itu. Hal ini berkaitan dengan kesehatan saya yang ngedrop belakangan ini, sampe masuk RS 3 hari pekan kemarin. Diagnosa dokter menyatakan saya terkena penyakit yang berkaitan dengan pencernaan hingga harus menjaga makanan dan pola makan agar tidak kambuh lagi.
 
-Disitu saya menyadari suatu hal penting. Hal yang terkadang secara tak sadar luput dari kalimat syukur kita. Sebuah karunia besar yang vital tetapi kerap terlupakan. Ya, <em>**nikmat akan kesehatan**</em>.
+Disitu saya menyadari suatu hal penting. Hal yang terkadang secara tak sadar luput dari kalimat syukur kita. Sebuah karunia besar yang vital tetapi kerap terlupakan. Ya, ***nikmat akan kesehatan***.
 
 Saya menyadari hal itu terlambat sekali, setelah saya tergeletak di paramount bed RS Advent Bandung selama 3 hari. Memang banyak teman saya yang membesuk, membawakan berbagai makanan yang enak seperti brownies, buah anggur, dan lain-lain. Tapi apa daya makanan-makanan enak tersebut hanya bisa menjadi penyedap mata saja, tidak bisa menjadi penyedap perut akibat pantangan-pantangan yang diberikan oleh dokter. Pun setelah keluar dari RS, saya masih harus berkutat dengan berbagai pantangan makanan dan kekhawatiran akan kebersihan sebuah makanan. Dimulai dari gaboleh gorengan, berminyak, santan, pedas, dingin, harus bersih, wah, yang ada malah bikin sakit kepala, bingung mau makan dimana! Itu baru dari segi makanan.
 

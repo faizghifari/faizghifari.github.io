@@ -11,7 +11,7 @@ cover: "/images/blog/senyuman/cover.jpg"
 
 <div class="center">Halo. Selamat pagi. Gua baru bangun…</div>
 
-Pagi ini sedikit berbeda karena ngga biasanya gua tidur pagi2 sampe cukup lama. Emang tadi pas bangun shubuh udah berasa ga enak jadinya yaa setelah shubuh meskipun mencoba tidak dilanjutkan tidurnya tapi tetep aja badannya gamaw wkwk. <strong>(Tolong ini *dont try this at home or kost or everywhere*)</strong>
+Pagi ini sedikit berbeda karena ngga biasanya gua tidur pagi2 sampe cukup lama. Emang tadi pas bangun shubuh udah berasa ga enak jadinya yaa setelah shubuh meskipun mencoba tidak dilanjutkan tidurnya tapi tetep aja badannya gamaw wkwk. **(Tolong ini *dont try this at home or kost or everywhere*)**
 
 Mau cerita sedikit tentang percakapan kecil semalem. Dimulai dari kegiatan yang cukup berkesan gua ikutin semalem.
 
@@ -39,7 +39,7 @@ Abis itu kita pisah karena kebetulan motor gua di SR dan dia di Kubus.
 
 Tapi poinnya dapet banget, terutama buat gua. Kita kan hidup di perkotaan, ya mayoritas kita lha ya, kuliah di Bandung atau sengganya di kota-kota dimana disana pasti dominan orang-orang pekerja kantoran, atau mahasiswa-mahasiswi korban kejamnya tugas dan praktikum perkuliahan. Gua ngerasain kok, gimana sumpeknya hidup kayak gini. Tugas ngga ada kelarnya dari awal kuliah sampe entah kapan (gua gatau ntar kuliah selesai tugasnya masih ada apa ngga serius), praktikum disertai laporan-laporan menjemukan, belum lagi yang udah kerja kan mungkin bosen kerjanya gitu-gitu aja. Semuanya serba stagnan.
 
-Kalo buat yang jomblo sih mikirnya <em>**“Ah jadi pengen nikah aja”**</em> (mohon dengan sangat diskip ya bagian ini wkwk)
+Kalo buat yang jomblo sih mikirnya ***“Ah jadi pengen nikah aja”*** (mohon dengan sangat diskip ya bagian ini wkwk)
 
 Kita semua bosan, ngeliat tempat itu-itu aja. Orang di sekitar kita itu-itu aja. Kerjaan dan tugas itu-itu aja. Pengen banget rasanya piknik kemanaaaaaa gitu ngeliat gunung laut sawah apa kek yang bukan gedung dan menyejukkan hati serta pikiran. Iya ga sih wkwk.
 

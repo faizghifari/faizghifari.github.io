@@ -35,11 +35,11 @@ bismillah
 
 *Masalahnya sepele.*
 
-<em>It is a **one percent rule.**</em>
+*It is a **one percent rule.***
 
 *Bahwa pada dasarnya, 99% tetap berbeda dengan 100%. Dimana dengan 99%, masih ada variabel 1% yang (meskipun tidak patut) perlu diperhitungkan. Meski kemungkinannya 1 dibanding 99 kali dari 100 percobaan.*
 
-<em>Nonetheless, it is the one that differs **possibility** from</em> <strong>*impossibility*</strong>.
+*Nonetheless, it is the one that differs **possibility** from **impossibility***.
 
 *While* *it’s still possible, why wouldn’t give it a shot, right?*
 

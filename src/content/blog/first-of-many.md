@@ -37,8 +37,8 @@ Bismillah
 
 *In last words, I knew on our important day, we can only be together just for merely less than 12 hours*. *However, I pray in the name* *of Allah, that something like this will just happen only this once, and just get better year by year if our destiny permits.*
 
-<em>For my beloved wife, a.a.r.a.i, for the **first of many**, **happy anniversary dear love**.</em> *Let’s cherish and be grateful for what we have, and stay strong together regardless of what conditions we are going to face.*
+*For my beloved wife, a.a.r.a.i, for the **first of many**, **happy anniversary dear love**.* *Let’s cherish and be grateful for what we have, and stay strong together regardless of what conditions we are going to face.*
 
 .
 
-<strong>*Love you, always.*</strong>
+***Love you, always.***

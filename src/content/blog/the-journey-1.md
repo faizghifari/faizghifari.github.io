@@ -19,7 +19,7 @@ Mimpi. Warna-warna kehidupan.
 
 Berangan-angan adalah kepandaian seluruh umat Manusia. Andai aku punya ini, andai aku punya itu. Kemampuan dasar yang efeknya tergantung dari seberapa besar kemauan dan motivasi diri untuk bisa mewujudkan apa yang diangan-angankan.
 
-4 tahun lalu rangkaian mimpi itu sudah menjadi kata-kata tertulis di lembaran-lembaran *post it* yang ditempel di atas *excel* kelinci warna-warni favorit sejak SD. Tempelan itu disebut <strong>*Wall of Dreams,*</strong> *t*erinspirasi dari banyak kegiatan motivasi yang diadakan sekolah ku dulu, bahkan sampai hafal dengan *ice breaking* dan kata-kata serta muhasabah khas *trainer* karena terlalu banyak mendengarnya.
+4 tahun lalu rangkaian mimpi itu sudah menjadi kata-kata tertulis di lembaran-lembaran *post it* yang ditempel di atas *excel* kelinci warna-warni favorit sejak SD. Tempelan itu disebut ***Wall of Dreams,** t*erinspirasi dari banyak kegiatan motivasi yang diadakan sekolah ku dulu, bahkan sampai hafal dengan *ice breaking* dan kata-kata serta muhasabah khas *trainer* karena terlalu banyak mendengarnya.
 
 Suatu hari, salah seorang kakak kelas alumni datang berkunjung. Sebut saja namanya Fulan. Ia sebenarnya dulu bukan seseorang yang spesial. Biasa saja. Tetapi obrolan dengannya di suatu malam ketika ia berkunjung menimbulkan sesuatu yang membakar diri ini, motivasi luar biasa yang entah kenapa saat itu tiba-tiba saja membuat diri ini jadi berbeda.
 

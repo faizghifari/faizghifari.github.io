@@ -37,7 +37,7 @@ Kami bertiga pergi ke masjid naik skuter matik cc kecil milik keluarga kecil kam
 
 Selepas dari Masjid, aku (dan Rifat juga sebenarnya) bergegas naik ke kamarku. Aku ingin mengecek beberapa pesan masuk di komputer yang tadi kubiarkan tetap menyala. Si Rifat? Ah dia mah memang selalu tidur bersamaku kalau aku dirumah. Alasannya?Hemat listrik, biar ga banyak pakai AC. Padahal biar bisa minjem HP atau laptop buat maen game.
 
-Aku men<em>-scroll</em> aplikasi *instant* *messaging* itu. Membalas beberapa sahutan di grup-grup yang sedang membahas suatu hal. Yaa meskipun kebanyakan ga penting juga bahasannya, tapi asyik juga membicarakannya.
+Aku men-*scroll* aplikasi *instant* *messaging* itu. Membalas beberapa sahutan di grup-grup yang sedang membahas suatu hal. Yaa meskipun kebanyakan ga penting juga bahasannya, tapi asyik juga membicarakannya.
 
 Sampai aku melihat *personal chat* dari seseorang. Temanku, sebut saja si X, dan dia perempuan. Aku kenal baik dia, dan memang sedikit banyak kita suka mengobrol karena ada beberapa kesamaan unik yang, menurutku sih, aneh hahaha. Meskipun tidak sesering itu juga intensitasnya. Biasa saja. Karena aku merasa sudah cukup paham untuk mengetahui batas dimana kapan aku harus berbicara serta berbaur, dan kapan tidak.
 
@@ -131,7 +131,7 @@ Mama udah teriak-teriak dibawah. Dan memang salah satu kebiasaan yang coba diban
 
 Aku masih membisu duduk di kursi komputer ku. Meskipun, ya, aku mendengar teriakan mama dan ajakan Rifat untuk makan. Tapi aku belum bisa selesai. Disini, aku masih berputar dalam kebingungan tindakan apa yang harus aku lakukan. Jujur, aku tidak suka menyakiti perasaan orang, apalagi kalau akhirnya dapat memutus pertemanan. Maka, jawaban itu menjadi jawaban yang amat sulit bagiku untuk bisa kutemukan. Membuat kepalaku pening.
 
-Kenapa juga ini orang nge-<em>chat-</em>nya abis Maghrib sih. Elah.
+Kenapa juga ini orang nge-*chat*-nya abis Maghrib sih. Elah.
 
 “Kak! Ayoo itu yang lain udah nunggu.”
 

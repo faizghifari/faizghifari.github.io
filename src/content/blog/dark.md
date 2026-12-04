@@ -21,7 +21,7 @@ Bismillah.
 
 *It quites the opposite.*
 
-*I like darkness, and I choose it, because of* <strong>*lights*</strong>*.*
+*I like darkness, and I choose it, because of **lights**.*
 
 *Why? Simple enough*
 

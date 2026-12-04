@@ -12,7 +12,8 @@ tags:
 cover: /images/blog/ghost/cover.png
 draft: false
 ---
-<div class="small"><p>Bismillah</p></div>
+
+<div class="small">Bismillah</div>
 
 Langkah kaki terdengar di sepanjang lorong berbalut marmer krem yang amat mengkilap. Sayup-sayup iringan instrumen *jazz* mengiringi gerakan ditengah sepi. Sebuah *keycard* dalam genggaman tangan kugunakan untuk membuka pintu dihadapan, untuk kemudian melangkah masuk kedalam sebuah ruangan yang cukup mewah nan rapi.
 
@@ -68,7 +69,7 @@ untuk bertanya padaku,
 
 .
 
-<div class="hidden-ink"><p><strong>kenapa melangkah pergi? test</strong></p></div>
+<div class="hidden-ink"><strong>kenapa melangkah pergi?</strong></div>
 
 .
 

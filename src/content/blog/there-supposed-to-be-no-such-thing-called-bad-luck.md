@@ -78,8 +78,8 @@ cover: "/images/blog/there-supposed-to-be-no-such-thing-called-bad-luck/cover.pn
 
 *It’s just us, who roughly thinking by all the negativity above the surface. Accusing all things that happened as a stroke of nightmares, felt ourselves like the unlucky ones.*
 
-<em>While we hesitate to dig down a bit in order to find a hidden treasure that Allah has prepared it for us.\
-And not patient enough to wait and see how a bitter seed grows into a piece of fruit that sweet.</em>
+*While we hesitate to dig down a bit in order to find a hidden treasure that Allah has prepared it for us.*\
+*And not patient enough to wait and see how a bitter seed grows into a piece of fruit that sweet.*
 
 *We’re just too fast to judge ourselves unblessed, even when we knew we shouldn’t*.
 
@@ -91,7 +91,7 @@ And not patient enough to wait and see how a bitter seed grows into a piece of f
 
 *Yeah, because,*
 
-<em>**there supposed to be no such thing called bad luck.**</em>
+***there supposed to be no such thing called bad luck.***
 
 *It’s just us, who close one of our eyes, and didn’t want to wait long enough to realize,*
 

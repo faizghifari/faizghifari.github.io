@@ -75,4 +75,4 @@ Wallahu’alam.
 
 \*beberapa nama di dalam cerita disamarkan demi kepentingan bersama. Penulisan ceramah shubuh diatas sudah diedit dan bukan merupakan tulisan asli yang disampaikan oleh penceramah
 
-<strong>*#Q-Story Project adalah kumpulan cerita unik inspirasional mengenai kehidupan sehari-hari bersama Al-Qur’an. Buat kamu yang punya dan tertarik buat share cerita-cerita menarikmu bersama Al-Qur’an, bisa kontak saya di LINE (id: faizghifari) atau SMS (089619702049).*</strong>
+***#Q-Story Project adalah kumpulan cerita unik inspirasional mengenai kehidupan sehari-hari bersama Al-Qur’an. Buat kamu yang punya dan tertarik buat share cerita-cerita menarikmu bersama Al-Qur’an, bisa kontak saya di LINE (id: faizghifari) atau SMS (089619702049).***

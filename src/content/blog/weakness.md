@@ -25,27 +25,27 @@ Tapi sejujurnya aku berdiri dihadapan jendela gedung ini karena ingin menghindar
 
 Tak perlu menunggu lagi.
 
-<em>\*TUUUUUT\*</em>
+*\*TUUUUUT\**
 
-<em>\*TUUUUUT\*</em>
+*\*TUUUUUT\**
 
-<em>\*TUUUUUT\*</em>
+*\*TUUUUUT\**
 
-<em>\*TUUUUUT\*</em>
+*\*TUUUUUT\**
 
-<em>\*TUUUUUT\*</em>
+*\*TUUUUUT\**
 
-<em>\*TUUUUUT\*</em>
+*\*TUUUUUT\**
 
 Hmm tidak diangkat.
 
 Mungkin ku perlu menunggu beberapa menit lagi.
 
-<em>\*TUUUUUT\*</em>
+*\*TUUUUUT\**
 
-<em>\*TUUUUUT\*</em>
+*\*TUUUUUT\**
 
-<em>\*TUUUUUT\*</em>
+*\*TUUUUUT\**
 
 “Assalamu’alaikum”.
 

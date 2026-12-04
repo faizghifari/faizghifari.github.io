@@ -12,73 +12,74 @@ tags:
 cover: /images/blog/undisclosed/cover.jpg
 draft: false
 ---
+
 Bismillah.
 
 *…*
 
-> <div class="center"><p><em>Hal tersulit bukanlah soal eksekusi.</em></p></div>
+> <div class="center"><em>Hal tersulit bukanlah soal eksekusi.</em></div>
 >
-> <div class="center"><p><em>Hal tersulit bukanlah soal perencanaan.</em></p></div>
+> <div class="center"><em>Hal tersulit bukanlah soal perencanaan.</em></div>
 >
-> <div class="center"><p><em>Segala yang tampak.</em></p></div>
+> <div class="center"><em>Segala yang tampak.</em></div>
 >
-> <div class="center"><p><em>Segala yang terlihat.</em></p></div>
+> <div class="center"><em>Segala yang terlihat.</em></div>
 >
-> <div class="center"><p><em>Kita pasti selalu ingin,</em></p></div>
+> <div class="center"><em>Kita pasti selalu ingin,</em></div>
 >
-> <div class="center"><p><em>menampilkan hanya yang terbaik.</em></p></div>
+> <div class="center"><em>menampilkan hanya yang terbaik.</em></div>
 >
-> <div class="center"><p><em>Agar diapresiasi.</em></p></div>
+> <div class="center"><em>Agar diapresiasi.</em></div>
 >
-> <div class="center"><p><em>Agar dipandang baik.</em></p></div>
+> <div class="center"><em>Agar dipandang baik.</em></div>
 >
-> <div class="center"><p><em>Ah, iya.</em></p></div>
+> <div class="center"><em>Ah, iya.</em></div>
 >
-> <div class="center"><p><em>Manusia memang seperti itu kan.</em></p></div>
+> <div class="center"><em>Manusia memang seperti itu kan.</em></div>
 >
-> <div class="center"><p><em>Terkenal.</em></p></div>
+> <div class="center"><em>Terkenal.</em></div>
 >
-> <div class="center"><p><em>Terpandang.</em></p></div>
+> <div class="center"><em>Terpandang.</em></div>
 >
-> <div class="center"><p><em>Beken.</em></p></div>
+> <div class="center"><em>Beken.</em></div>
 >
-> <div class="center"><p><em>Kesenangan insan-insan turunan homo sapiens.</em></p></div>
+> <div class="center"><em>Kesenangan insan-insan turunan homo sapiens.</em></div>
 >
-> <div class="center"><p><em>Padahal semuanya.</em></p></div>
+> <div class="center"><em>Padahal semuanya.</em></div>
 >
-> <div class="center"><p><em>Tidak ada apa-apanya.</em></p></div>
+> <div class="center"><em>Tidak ada apa-apanya.</em></div>
 >
-> <div class="center"><p><em>Dibandingkan.</em></p></div>
+> <div class="center"><em>Dibandingkan.</em></div>
 >
-> <div class="center"><p><em>Dengan suatu hal tersembunyi.</em></p></div>
+> <div class="center"><em>Dengan suatu hal tersembunyi.</em></div>
 >
-> <div class="center"><p><em>Yang selalu rentan,</em></p></div>
+> <div class="center"><em>Yang selalu rentan,</em></div>
 >
-> <div class="center"><p><em>terhadap perubahan,</em></p></div>
+> <div class="center"><em>terhadap perubahan,</em></div>
 >
-> <div class="center"><p><em>terhadap gangguan,</em></p></div>
+> <div class="center"><em>terhadap gangguan,</em></div>
 >
-> <div class="center"><p><em>terhadap godaan.</em></p></div>
+> <div class="center"><em>terhadap godaan.</em></div>
 >
-> <div class="center"><p><em>Yang kehancurannya,</em></p></div>
+> <div class="center"><em>Yang kehancurannya,</em></div>
 >
-> <div class="center"><p><em>menghancurkan seluruh upaya.</em></p></div>
+> <div class="center"><em>menghancurkan seluruh upaya.</em></div>
 >
-> <div class="center"><p><em>Ia yang lembut dan mengikuti lekuk jalan.</em></p></div>
+> <div class="center"><em>Ia yang lembut dan mengikuti lekuk jalan.</em></div>
 >
-> <div class="center"><p><em>Ia yang mengalir bak air bening dari pegunungan</em></p></div>
+> <div class="center"><em>Ia yang mengalir bak air bening dari pegunungan</em></div>
 >
-> <div class="center"><p><em>Ia yang secara dinamis selalu berubah</em></p></div>
+> <div class="center"><em>Ia yang secara dinamis selalu berubah</em></div>
 >
-> <div class="center"><p><em>Ia yang rentan dan perlu dijaga</em></p></div>
+> <div class="center"><em>Ia yang rentan dan perlu dijaga</em></div>
 >
-> <div class="center"><p><em>Ia yang terkadang terkikis dan perlu diperbaharui</em></p></div>
+> <div class="center"><em>Ia yang terkadang terkikis dan perlu diperbaharui</em></div>
 >
-> <div class="center"><p><em>Siapa lagi?</em></p></div>
+> <div class="center"><em>Siapa lagi?</em></div>
 >
-> <div class="center"><p><em>Kalau bukan</em></p></div>
+> <div class="center"><em>Kalau bukan</em></div>
 >
-> <div class="center"><p><strong><em>Niat</em></strong></p></div>
+> <div class="center"><strong><em>Niat </em></strong></div>
 
 …
 
@@ -146,7 +147,7 @@ Yang uniknya, niat itu bagaikan sebuah likuid. Mengalir, fleksibel, dinamis, mam
 
 Maka aku sendiri tidak heran mengapa para Ulama, orang-orang yang berilmu, menghindari yang namanya ketenaran, dikenal, sebisa mungkin semampu mungkin. Karena memang sesulit itu menjaga sebuah niat agar tetap murni, apalagi ketika sudah diketahui oleh banyak orang. Sulit sekali menahan cobaan berupa pujian-pujian dari orang-orang. Yang ada malah diri tidak mampu menahan dan akhirnya mengotori niat-niat yang bersih.
 
-Tidak heran, ketika salah satu sahabat Rasulullah *shallallahu ‘alaihi wa sallam* yaitu **Tamim Ad-Daari** pernah marah besar ketika ia ditanya oleh seseorang mengenai Shalat Malamnya. Kemudian beliau mengatakan bahwasannya **1 raka’at shalat malam \*yang tidak diketahui siapapun\*** itu **jauh lebih disukai** dibandingkan shalat malam semalam penuh tetapi diceritakan ke orang-orang.
+Tidak heran, ketika salah satu sahabat Rasulullah *shallallahu ‘alaihi wa sallam* yaitu **Tamim Ad-Daari** pernah marah besar ketika ia ditanya oleh seseorang mengenai Shalat Malamnya. Kemudian beliau mengatakan bahwasannya **1 raka’at shalat malam *yang tidak diketahui siapapun*** itu **jauh lebih disukai** dibandingkan shalat malam semalam penuh tetapi diceritakan ke orang-orang.
 
 Luar biasa. 1 raka’at dibandingkan dengan shalat semalam penuh hanya karena sesuatu yang tersembunyi dibalik rongga dada.
 
@@ -196,12 +197,13 @@ Karena itu lebih sulit,
 
 daripada amal itu sendiri.
 
-> <div class="center"><p><em>“Sesungguhnya setiap amal itu tergantung dengan niatnya, dan setiap orang akan mendapatkan sesuai dengan apa yang ia niatkan,… ” (Muttafaqun ‘Alaih, Hadits Arba’in An-Nawawiyah No. 1)</em></p></div>
+> <div class="center"><em>“Sesungguhnya setiap amal itu tergantung dengan niatnya, dan setiap orang akan mendapatkan sesuai dengan apa yang ia niatkan,… ” (Muttafaqun ‘Alaih, Hadits Arba’in An-Nawawiyah No. 1)</em></div>
 
 Salam semangat untuk sahabat-sahabat dan teman-teman ku yang sekarang memegang amanah cukup besar di tempat masing-masing. Kalian mungkin ngga pengen ada di tempat kalian sekarang. Kalian mungkin merasa ngga pantas. Tapi faktanya kalian yang terpilih dan dipercaya untuk mengemban amanah itu, termasuk juga saya.
 
 Maka tetap semangat dan jaga niat ya. Cobaan-cobaan pasti akan datang, apalagi buat kalian yang demen banget dikenal orang. Berdo’alah semoga pundak-pundak mu itu bisa kuat dan kokoh melawan segala goncangan yang membelokkan niat.
 
-Jangan lupa baca Al-Kahfi tiap jumat!
+Jangan lupa baca Al-Kahfi!
 
-*\*\*Merci Beaucoup!\*\*\\ \*\*hzntrm\*\**
+***Merci Beaucoup!***\
+***hzntrm***

@@ -37,7 +37,7 @@ Aku **(masih) baik-baik saja**. Tidak kurang satu apapun, cukup, bahkan kelebiha
 
 Karena itulah, aku memahami,
 
-mengapa kata **sekarang** disebut dengan ‘<em>**present**</em>‘.
+mengapa kata **sekarang** disebut dengan ‘***present***‘.
 
 Karena saat ini, saat ini juga, adalah sebuah **hadiah**.
 

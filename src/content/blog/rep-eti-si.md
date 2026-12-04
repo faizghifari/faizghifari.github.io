@@ -55,4 +55,4 @@ Toh kondisi bisa dimanipulasi. Contoh dikasus hijrah dari musik barat tadi, bisa
 
 Karena sudah malam, sudah 1400 kata lebih juga, saya pamit undur diri.
 
-<strong>*Bonne Nuit*</strong>
+***Bonne Nuit***

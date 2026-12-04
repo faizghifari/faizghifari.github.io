@@ -12,9 +12,9 @@ bismillah
 *2:15 P.M*.\
 *August, 19th*
 
-<em>Heyyy\~\~!!</em>
+*Heyyy\~\~!!*
 
-<em>How’s your holiday? I heard you went abroad this time. Where is that, Malaysia? A\~h, I envy you so much, you know?</em>
+*How’s your holiday? I heard you went abroad this time. Where is that, Malaysia? A\~h, I envy you so much, you know?*
 
 *How about your head? Was that headache still come out of a sudden? Well, I hope it wasn’t*.
 

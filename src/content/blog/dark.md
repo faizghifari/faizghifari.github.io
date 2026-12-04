@@ -16,7 +16,7 @@ Bismillah.
 
 *Which one do i prefer, light or dark?*
 
-*I’ll choose dark. Not Light*
+*I’ll choose dark.*
 
 *But it doesn’t mean that I meant to be bad. Where dark is a theme that strongly related with everything that considered ‘not good’.*
 

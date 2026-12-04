@@ -12,7 +12,7 @@ tags:
 cover: /images/blog/undisclosed/cover.jpg
 draft: false
 ---
-Bismillah. test
+Bismillah.
 
 *…*
 

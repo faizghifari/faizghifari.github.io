@@ -94,6 +94,8 @@ def header(s):
     p = PROFILE
     contact = [escape(p["location"])] + [link("mailto:" + e) for e in p["emails"]]
     web = [link(p["website"]), link(p["links"]["github"]), link(p["links"]["scholar"], "Google Scholar")]
+    if p["links"].get("linkedin"):
+        web.append(link(p["links"]["linkedin"], "LinkedIn"))
     return [
         Paragraph(escape(p["name"]), s["name"]),
         Paragraph(escape(p["role"]), s["role"]),

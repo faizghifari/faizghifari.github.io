@@ -5,7 +5,7 @@
       "Faiz Ghifari Haznitrama",
       "Alice Oh"
     ],
-    "venue": "RTCA Workshop @ NeurIPS 2026 (non-archival)",
+    "venue": "RTCA Workshop @ NeurIPS 2026",
     "year": 2026,
     "type": "workshop",
     "abstract": "Interpreter agents built on machine translation (MT) increasingly mediate live conversation, yet existing MT metrics cannot measure whether the translated message is understood and enables communication. We introduce a reusable, context-grounded checklist framework that evaluates interpreter-mediated text conversation across semantic, pragmatic, and cultural-social layers, capturing aspects missed by conventional MT metrics to serve as a closer proxy to evaluate communicative success.",

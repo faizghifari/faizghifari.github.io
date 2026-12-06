@@ -9,6 +9,10 @@ interface Props {
 const { links } = Astro.props;
 
 const iconMap: Record<string, { label: string; svg: string }> = {
+  project: {
+    label: 'Project Page',
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg>`,
+  },
   pdf: {
     label: 'PDF',
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm7 0v5a1 1 0 0 1-1 1H9V2h4zm-5 9h8v2H8v-2zm0 4h5v2H8v-2z"/></svg>`,

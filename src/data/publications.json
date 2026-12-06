@@ -10,6 +10,7 @@
     "type": "workshop",
     "abstract": "Interpreter agents built on machine translation (MT) increasingly mediate live conversation, yet existing MT metrics cannot measure whether the translated message is understood and enables communication. We introduce a reusable, context-grounded checklist framework that evaluates interpreter-mediated text conversation across semantic, pragmatic, and cultural-social layers, capturing aspects missed by conventional MT metrics to serve as a closer proxy to evaluate communicative success.",
     "links": {
+      "project": "https://faizghifari.github.io/checklist-mt-eval/",
       "pdf": "https://arxiv.org/pdf/2609.19885",
       "arxiv": "https://arxiv.org/abs/2609.19885",
       "github": "https://github.com/faizghifari/interpreter-agent-eval",

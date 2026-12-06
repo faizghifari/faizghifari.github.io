@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PaperLinkIcons from '../../components/PaperLinkIcons.astro';
+import PaperTitle from '../../components/PaperTitle.astro';
 import { formatAuthors } from '../../utils/formatAuthors';
 import all from '../../data/publications.json';
 import ongoing from '../../data/research.json';
@@ -37,7 +38,7 @@ const theses = all.filter(p => p.type === 'thesis').map(p => ({ ...p, title: `${
         <div class="space-y-4">
           {publications.map((paper) => (
             <div class="card">
-              <h4 class="text-base font-semibold text-gray-900 dark:text-white mb-1">{paper.title}</h4>
+              <PaperTitle as="h4" title={paper.title} links={paper.links} />
               <p class="text-sm text-gray-600 dark:text-gray-400 mb-2" set:html={formatAuthors(paper.authors, paper.truncateAuthors)}></p>
               <div class="flex flex-wrap items-center gap-2 mb-2">
                 <span class="tag">{paper.venue}</span>
@@ -53,7 +54,7 @@ const theses = all.filter(p => p.type === 'thesis').map(p => ({ ...p, title: `${
           <div class="space-y-4">
             {theses.map((paper) => (
               <div class="card">
-                <h4 class="text-base font-semibold text-gray-900 dark:text-white mb-1">{paper.title}</h4>
+                <PaperTitle as="h4" title={paper.title} links={paper.links} />
                 <p class="text-sm text-gray-600 dark:text-gray-400 mb-2" set:html={formatAuthors(paper.authors)}></p>
                 <div class="flex flex-wrap items-center gap-2 mb-2">
                   <span class="tag">{paper.venue}</span>
@@ -73,7 +74,7 @@ const theses = all.filter(p => p.type === 'thesis').map(p => ({ ...p, title: `${
         <div class="space-y-4">
           {preprints.map((paper) => (
             <div class="card">
-              <h4 class="text-base font-semibold text-gray-900 dark:text-white mb-1">{paper.title}</h4>
+              <PaperTitle as="h4" title={paper.title} links={paper.links} />
               <p class="text-sm text-gray-600 dark:text-gray-400 mb-2" set:html={formatAuthors(paper.authors)}></p>
               <div class="flex flex-wrap items-center gap-2 mb-2">
                 <span class="tag">{paper.venue}</span>

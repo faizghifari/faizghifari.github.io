@@ -1,0 +1,16 @@
+---
+// Title of a paper tile: links to the project page when the paper has one
+interface Props {
+  title: string;
+  links: Record<string, string>;
+  as: 'h3' | 'h4';
+}
+
+const { title, links, as: Heading } = Astro.props;
+---
+
+<Heading class="text-base font-semibold text-gray-900 dark:text-white mb-1">
+  {links.project
+    ? <a href={links.project} target="_blank" rel="noopener noreferrer" class="!text-inherit no-underline hover:!text-indigo-600 dark:hover:!text-indigo-400 transition-colors">{title}</a>
+    : title}
+</Heading>

@@ -1,4 +1,5 @@
 ---
+import { aclAnthologyIcon } from '../utils/icons';
 import profile from '../data/profile.json';
 export interface Props {
   size?: 'sm' | 'md' | 'lg';
@@ -26,7 +27,7 @@ const academics = [
   {
     label: 'ACL Anthology',
     href: 'https://aclanthology.org/people/faiz-ghifari-haznitrama/',
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 46" style="width:100%;height:100%"><path fill="currentColor" d="M41.98 0v3.02H7.49 0v7.48 27.98 7.52h7.49 42.01 7.49 11.01V31H56.98V10.52 3.02C56.98 1.45 56.98 1.77 56.98 0zM15.01 17.99h26.97v13H15.01z"/></svg>`,
+    svg: aclAnthologyIcon,
   },
   {
     label: 'DBLP',
